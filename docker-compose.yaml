@@ -1,17 +1,6 @@
-version: '3'
+version: '3.8'
 
 services:
-  backend:
-    build:
-      context: .
-      dockerfile: backend/dockerfile
-    ports:
-      - "8000:8000"
-    depends_on:
-      - db
-    volumes:
-      - ./backend
-
   db:
     image: postgres:13
     environment:
@@ -20,6 +9,26 @@ services:
       POSTGRES_DB: postgres
     volumes:
       - postgres_data:/var/lib/postgresql/data/
+
+  backend:
+    image: node:lts
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    command: sh -c "npm install && npm start"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/dockerfile
+    ports:
+      - "8000:8000"
+    depends_on:
+      - backend
 
 volumes:
   postgres_data:

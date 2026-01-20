@@ -8,12 +8,13 @@ app.listen(3000, () => {
 const govApi = "https://www.projets-environnement.gouv.fr/api/explore/v2.1/catalog/datasets/projets-environnement-diffusion/records"
 
 app.get("/api/gov", (req, res) => {
-    cityName = req.query.get("cityname");
+    const cityName = req.query.cityname || "";
 
-    fetch(govApi + "?where=" + cityName)
+    fetch(govApi + "?where=" + encodeURIComponent(cityName))
         .then(response => response.json())
         .then(data => res.json(data))
         .catch(error => console.error(error));
 })
 
+app.get("/", (req, res) => { res.json({ status: "ok" }); });
 module.exports = app;
