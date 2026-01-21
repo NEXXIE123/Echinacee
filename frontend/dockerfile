@@ -4,11 +4,11 @@ FROM node:lts-alpine
 WORKDIR /app
 
 # Install dependencies first
-COPY frontend/package*.json ./
+COPY /package*.json ./
 RUN npm install
 
 # Copy source and build
-COPY frontend/ ./
+COPY . .
 RUN npm run build
 
 # Expose the preview port inside the container
