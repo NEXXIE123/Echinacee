@@ -25,9 +25,11 @@ services:
     build:
       context: ./frontend
       dockerfile: dockerfile
-    command: npm run preview -- --host 0.0.0.0 --port 8000
+    command: npm run dev -- --host 0.0.0.0 --port 8000
     ports:
       - "8000:8000"
+    environment:
+      BACKEND_URL: http://backend:3000
     depends_on:
       - backend
     networks:

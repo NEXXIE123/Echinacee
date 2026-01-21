@@ -1,15 +1,15 @@
 import React from 'react'
 
 async function getApiData(cityName) {
-    const response = await fetch(`http://localhost:3000/api/gov?cityname=${cityName}`);
+    const response = await fetch(`/api/gov?cityname=${cityName}`);
     return await response.json();
 }
 
 export default function App() {
   return (
       <div>
-          <input type="text" placeholder="City name" />
-          <button onClick={() => getApiData()}>Search</button>
+          <input id="cityNameText" type="text" placeholder="City name" />
+          <button onClick={() => getApiData(document.getElementById("cityNameText").value)}>Search</button>
       </div>
   )
 }
