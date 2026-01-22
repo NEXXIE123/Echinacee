@@ -1,0 +1,32 @@
+/* La page prend toute la hauteur de l'écran */
+.page {
+  min-height: 100vh;
+  background-color: #aae4d2; /* vert clair */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Titre */
+.title {
+  margin-top: 40px;
+  font-size: 32px;
+  color: #7a5c5c;
+}
+
+/* Conteneur des rectangles */
+.rectangles {
+  margin-top: auto; /* MAGIE : pousse en bas */
+  margin-bottom: 60px;
+
+  display: flex;
+  gap: 40px;
+}
+
+/* Rectangle individuel */
+.rectangle_t {
+  width: 250px;
+  height: 320px;
+  background-color: #a7d3d6;
+  border-radius: 10px;
+}

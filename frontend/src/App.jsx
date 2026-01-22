@@ -1,5 +1,6 @@
 import React from 'react'
-import page_principale from './page_accueil';
+import page_principale from './Home';
+import Home from './Home';
 
 async function getApiData(cityName) {
     const response = await fetch(`/api/gov?cityname=${cityName}`);
@@ -9,8 +10,7 @@ async function getApiData(cityName) {
 export default function App() {
   return (
       <div>
-          <input id="cityNameText" type="text" placeholder="City name" />
-          <button onClick={() => getApiData(document.getElementById("cityNameText").value)}>Search</button>
+        <Home/>
       </div>
   )
 }
